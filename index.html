@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestor de Tareas - To-Do List">
+    <title>Gestor de Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER - Título principal -->
+        <header class="app-header">
+            <h1>📋 Mi Gestor de Tareas</h1>
+            <p class="subtitle">Organiza tus actividades diarias</p>
+        </header>
+
+        <!-- MAIN - Contenido principal de la aplicación -->
+        <main class="app-main">
+            <!-- SECCIÓN DE ENTRADA - Input y botón para agregar tareas -->
+            <section class="input-section">
+                <div class="input-container">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        class="task-input" 
+                        placeholder="Escribe una nueva tarea..."
+                        autocomplete="off"
+                    >
+                    <button 
+                        id="addTaskBtn" 
+                        class="btn-add-task"
+                    >
+                        ➕ Agregar
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DE FILTROS Y CONTADOR -->
+            <section class="filter-section">
+                <div class="filters">
+                    <button 
+                        class="filter-btn filter-btn--active"
+                        data-filter="todas"
+                    >
+                        📋 Todas
+                    </button>
+                    <button 
+                        class="filter-btn"
+                        data-filter="activas"
+                    >
+                        ⭕ Activas
+                    </button>
+                    <button 
+                        class="filter-btn"
+                        data-filter="completadas"
+                    >
+                        ✅ Completadas
+                    </button>
+                </div>
+
+                <!-- CONTADOR DE TAREAS PENDIENTES -->
+                <div class="task-counter">
+                    <span id="pendingCount" class="counter-value">0</span>
+                    <span class="counter-label">pendientes</span>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DE LISTA DE TAREAS -->
+            <section class="tasks-section">
+                <ul id="tasksList" class="tasks-list">
+                    <li class="empty-state">
+                        <p>No hay tareas aún. ¡Crea una nueva tarea para comenzar!</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN DE ACCIONES GLOBALES -->
+            <section class="actions-section">
+                <button 
+                    id="clearCompleted" 
+                    class="btn-secondary"
+                >
+                    🗑️ Limpiar completadas
+                </button>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Gestor de Tareas | Aplicación Frontend en JavaScript Puro</p>
+        </footer>
+    </div>
+
+    <!-- Script - TODO el JavaScript en un solo archivo -->
+    <script src="app.js"></script>
+</body>
+</html>

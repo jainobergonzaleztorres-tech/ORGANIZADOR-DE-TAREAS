@@ -1,0 +1,442 @@
+/* ==========================================
+   GESTOR DE TAREAS - ESTILOS COMPLETOS
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #4f86f7 0%, #8c5cff 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.app-header {
+    background: linear-gradient(135deg, #4f86f7 0%, #8c5cff 100%);
+    color: white;
+    padding: 42px 22px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    opacity: 0.95;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+   ========================================== */
+
+.app-main {
+    flex: 1;
+    padding: 30px 20px;
+}
+
+/* ==========================================
+   SECCIÓN DE ENTRADA
+   ========================================== */
+
+.input-section {
+    margin-bottom: 30px;
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+}
+
+.task-input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid #e5e5f5;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.task-input:focus {
+    outline: none;
+    border-color: #7c6cff;
+    box-shadow: 0 0 0 4px rgba(124, 108, 255, 0.16);
+}
+
+.task-input::placeholder {
+    color: #a6a6c8;
+}
+
+.btn-add-task {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #5f8df7 0%, #7c5bff 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-add-task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(95, 141, 247, 0.35);
+}
+
+.btn-add-task:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   SECCIÓN DE FILTROS
+   ========================================== */
+
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 10px 18px;
+    border: 2px solid #e6e2ff;
+    background: white;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: #333;
+    font-family: inherit;
+}
+
+.filter-btn:hover {
+    border-color: #5f8df7;
+    color: #5f8df7;
+}
+
+.filter-btn--active {
+    background: #5f8df7;
+    color: white;
+    border-color: #5f8df7;
+}
+
+/* ==========================================
+   CONTADOR DE TAREAS
+   ========================================== */
+
+.task-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(95, 141, 247, 0.12) 0%, rgba(124, 91, 255, 0.12) 100%);
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #e8e5ff;
+}
+
+.counter-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #5f8df7;
+}
+
+.counter-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* ==========================================
+   LISTA DE TAREAS
+   ========================================== */
+
+.tasks-section {
+    margin-bottom: 20px;
+}
+
+.tasks-list {
+    list-style: none;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #999;
+}
+
+.empty-state p {
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   ELEMENTOS INDIVIDUAL DE TAREA
+   ========================================== */
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border: 1px solid #ebebff;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item:hover {
+    box-shadow: 0 12px 24px rgba(79, 134, 247, 0.12);
+    border-color: #5f8df7;
+}
+
+.task-item--completed {
+    background: #f9f9f9;
+    opacity: 0.75;
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    cursor: pointer;
+}
+
+.task-checkbox {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #5f8df7;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.task-checkbox:hover {
+    transform: scale(1.15);
+}
+
+.task-text {
+    font-size: 0.95rem;
+    color: #333;
+    word-break: break-word;
+    transition: all 0.3s ease;
+}
+
+.task-item--completed .task-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.task-edit-btn,
+.task-delete-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 6px 8px;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.task-edit-btn:hover {
+    opacity: 1;
+    background: rgba(95, 141, 247, 0.1);
+}
+
+.task-delete-btn:hover {
+    opacity: 1;
+    background: rgba(255, 87, 87, 0.14);
+}
+
+/* ==========================================
+   SECCIÓN DE ACCIONES
+   ========================================== */
+
+.actions-section {
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 14px;
+    background: #f7f5ff;
+    color: #5a57a7;
+    border: 2px solid #e5e2ff;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-secondary:hover {
+    background: #f0ecff;
+    border-color: #d7d1ff;
+    transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.app-footer {
+    background: #f9f9f9;
+    border-top: 1px solid #e0e0e0;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 480px) {
+    .app-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .filters {
+        justify-content: space-between;
+    }
+
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .task-counter {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .input-container {
+        flex-direction: column;
+    }
+
+    .task-input,
+    .btn-add-task {
+        width: 100%;
+    }
+
+    .app-main {
+        padding: 20px 15px;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .task-content {
+        width: 100%;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* ==========================================
+   UTILIDADES
+   ========================================== */
+
+.fade-out {
+    animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Scroll personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f3f2ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #5f8df7;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7c5bff;
+}
